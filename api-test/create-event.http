@@ -21,3 +21,16 @@ Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QyQGV4YW1w
   "location": "test location 2",
   "dateTime": "2026-11-30T18:00:00.000Z"
 }
+
+###
+
+POST http://localhost:8080/events/
+content-type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3Q1QGV4YW1wbGUuY29tIiwiZXhwIjoxNzk1OTg5NTU3LCJ1c2VySWQiOjJ9.qcsJtNqqUxnfkH8BuQzDiryESX-mWvNkhWMd4SfgyOE
+
+{
+    "name" : "Test 001",
+    "description" : "A test event",
+    "location" : "test location",
+    "dateTime" : "2026-11-29T15:30:00.000Z"
+}
