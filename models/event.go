@@ -12,12 +12,12 @@ type Event struct {
 	Description string    `binding:"required"`
 	Location    string    `binding:"required"`
 	DateTime    time.Time `binding:"required"`
-	UserID      int
+	UserID      int64
 }
 
 var events []Event = []Event{}
 
-func (e Event) Save() error {
+func (e *Event) Save() error {
 	query := `INSERT INTO events(name, description, location, dateTime, user_id) 
 	VALUES(?,?,?,?,?)` //will be inserted  by exec
 	stmt, err := db.DB.Prepare(query) //when we prepare a query it saves in mem
@@ -68,7 +68,7 @@ func GetEventById(id int64) (*Event, error) {
 	return &event, nil
 }
 
-func (event Event) Update() error {
+func (event *Event) Update() error {
 	query := `UPDATE events 
 	SET name = ?, description = ?, location = ?,  dateTime=? 
 	WHERE id = ?`

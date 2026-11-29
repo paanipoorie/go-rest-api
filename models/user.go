@@ -13,7 +13,7 @@ type User struct {
 	Password string `binding:"required"`
 }
 
-func (u User) Save() error {
+func (u *User) Save() error {
 	query := "INSERT INTO users(email,password) VALUES (?,?)"
 	stmt, err := db.DB.Prepare(query)
 	if err != nil {
@@ -35,12 +35,12 @@ func (u User) Save() error {
 	return err
 }
 
-func (u User) ValidateCredentials() error {
-	query := "SELECT password FROM users WHERE email =?"
+func (u *User) ValidateCredentials() error {
+	query := "SELECT id, password FROM users WHERE email =?"
 	row := db.DB.QueryRow(query, u.Email)
 
 	var receivedPassword string
-	err := row.Scan(&receivedPassword)
+	err := row.Scan(&u.ID, &receivedPassword)
 	if err != nil {
 		return errors.New("Credentials Invalid.")
 	}

@@ -1,5 +1,6 @@
 POST http://localhost:8080/events/
 content-type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJleHAiOjE3OTU5ODYxOTgsInVzZXJJZCI6MH0.-X6tIgwb0tYwri_iU1WyJE_CwP5KYyOu3TJXiXxQbrY
 
 {
     "name" : "Test 001",
@@ -12,6 +13,7 @@ content-type: application/json
 
 POST http://localhost:8080/events/
 content-type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QyQGV4YW1wbGUuY29tIiwiZXhwIjoxNzk1OTg3MDk4LCJ1c2VySWQiOjJ9.Jy1f4pseg1UkJ_OlLrXYAa-uuKd0Rtk2FPrFBKmwocw
 
 {
   "name": "Test 002",
