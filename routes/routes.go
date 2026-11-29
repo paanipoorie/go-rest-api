@@ -9,4 +9,5 @@ func RegisterRoutes(server *gin.Engine) {
 	server.GET("/events/:id", getEvent) //fetches dynamic eventIDs (changes)
 	server.POST("/events", createEvent)
 	server.PUT("/events/:id", updateEvents) //updates
+	server.DELETE("/events/:id", deleteEvent)
 }
