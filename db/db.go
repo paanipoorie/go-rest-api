@@ -9,7 +9,8 @@ import (
 var DB *sql.DB //global
 
 func InitDB() {
-	DB, err := sql.Open("sqllite3", "api.db")
+	var err error
+	DB, err = sql.Open("sqlite3", "api.db")
 	if err != nil {
 		panic("Could not establish connection to DB.")
 	}
